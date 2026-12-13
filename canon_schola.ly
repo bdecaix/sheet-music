@@ -17,23 +17,39 @@ global = {
 
 melodie =   \relative do' {
   % Mesure 1 : 7 + 7 + 2 = 16 doubles-croches (4 temps)
-  do8 do16 do8 do re re16 re8 sol sol~ |
+  do8 do16 do8 do re re16 re8 (sol) sol~ 
   
   % Mesure 2 : 16 doubles-croches (4 temps)
-  sol1 |
+  sol1 
   
   % Mesure 3 : 7 + 7 + 2 = 16 doubles-croches (4 temps)
-  sol8 sol16 sol8 sol fa fa16 fa8 fa mi |
+  sol8 sol16 sol8 sol fa fa16 fa8 fa mi 
   
   % Mesure 4 : 5 + 7 + 4 = 16 doubles-croches (4 temps)
-  mi16 mi8 mi re re16 re8 re do do16 do16~ |
+  mi16 mi8 mi re re16 re8 re do do16 do8 
   
   % Mesure 5 : 3 + 7 + 6 = 16 doubles-croches (4 temps)
-  do8 do16 re8 re16 do8 si do4.~ |
+  do8 re re16 do8 (si8) do8~ 
   
   % Mesure 6 : 16 doubles-croches (4 temps)
-  do1 |
+  do1 
   }
+
+paroles = \lyricmode {
+  % Mesures 1 & 2 (9 syllabes : 2x Alléluia + 1 long "ia" ou "Alléluia")
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia, __
+  
+  % Mesures 3, 4, 5 & 6 (6 fois Alléluia + note finale)
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia,
+  Al -- lé -- lu -- ia,
+
+}
+
 
 premiereVoix = {
   \voiceOne
@@ -73,9 +89,10 @@ quatriemeVoix = {
       \new Voice = "voix1" <<
         \global
         \premiereVoix
+        \addlyrics { \paroles }
       >>
     >>
-   \new Staff <<
+%{   \new Staff <<
       \new Voice = "voix2" <<
         \global
         \deuxiemeVoix
@@ -87,7 +104,7 @@ quatriemeVoix = {
         \troisiemeVoix
       >>
     >>
-%{    \new Staff <<
+    \new Staff <<
       \new Voice = "voix4" <<
         \global
         \quatriemeVoix
