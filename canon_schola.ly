@@ -11,17 +11,16 @@
   tagline = ##f
 }
 
-global = {
-
-}
 
 melodie =   \relative do' {
+
   \cadenzaOn
-  do8 do16 do8 do re re16 re8 (sol) sol2~ sol4. \bar "|"  
+
+  do8[ do16 do8 do] re[ re16 re8( sol)] sol2~ sol4. \bar "|"  
   
-  sol8 sol16 sol8 sol fa fa16 fa8 fa mi mi16 mi8 mi re re16 re8 re \bar "|"
+  sol8[ sol16 sol8 sol] fa[ fa16 fa8 fa] mi[ mi16 mi8 mi] re[ re16 re8 re] \bar "|"
   
-  do do16 do8 do8 re re16 do8 (si8) do2~ do4. \bar "|"
+  do[ do16 do8 do8] re[ re16 do8( si8)] do2~ do4. \bar "|"
 
   \cadenzaOff
   }
@@ -44,6 +43,7 @@ paroles = \lyricmode {
 
 premiereVoix = {
   \voiceOne
+  \omit Staff.TimeSignature
   \melodie
   \melodie
   \melodie
@@ -51,7 +51,8 @@ premiereVoix = {
 
 deuxiemeVoix = {
   \voiceTwo
-  r1 r2 r8 r8 % Décalage d'une mesure (changez en R1*2 pour 2 mesures)
+  \omit Staff.TimeSignature
+  s16*28
   \melodie
   \melodie
   \melodie
@@ -59,7 +60,8 @@ deuxiemeVoix = {
 
 troisiemeVoix = {
   \voiceThree
-  r1 r2 r8 r8 r1 r2 r8 r8 % Décalage d'une mesure (changez en R1*2 pour 2 mesures)
+  \omit Staff.TimeSignature
+  s16*28 s16*28
   \melodie
   \melodie
   \melodie
@@ -70,21 +72,18 @@ troisiemeVoix = {
 \new ChoirStaff <<
     \new Staff <<
       \new Voice = "voix1" <<
-        \global
         \premiereVoix
         \addlyrics { \paroles \paroles \paroles}
       >>
     >>
    \new Staff <<
       \new Voice = "voix2" <<
-        \global
         \deuxiemeVoix
         \addlyrics { \paroles \paroles \paroles}
       >>
     >>
     \new Staff <<
       \new Voice = "voix3" <<
-        \global
         \troisiemeVoix
         \addlyrics { \paroles \paroles \paroles}
       >>
