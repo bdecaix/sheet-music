@@ -72,20 +72,21 @@ troisiemeVoix = {
       \new Voice = "voix1" <<
         \global
         \premiereVoix
-        \addlyrics { \paroles }
+        \addlyrics { \paroles \paroles \paroles}
       >>
     >>
    \new Staff <<
       \new Voice = "voix2" <<
         \global
         \deuxiemeVoix
-        \addlyrics { \paroles }
+        \addlyrics { \paroles \paroles \paroles}
       >>
     >>
     \new Staff <<
       \new Voice = "voix3" <<
         \global
         \troisiemeVoix
+        \addlyrics { \paroles \paroles \paroles}
       >>
     >>
   >>
